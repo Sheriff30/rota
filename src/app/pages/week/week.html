@@ -1,0 +1,169 @@
+<div *transloco="let t" class="flex flex-col gap-5">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <h1 class="me-auto font-display text-3xl font-bold text-fg sm:text-4xl">
+      {{ formats.date(days()[0] ?? '', 'day') }} – {{ formats.date(days()[6] ?? '', 'day') }}
+    </h1>
+    <div class="flex items-center gap-1">
+      <button
+        appButton
+        type="button"
+        variant="outline"
+        size="icon"
+        [attr.aria-label]="t('week.before')"
+        (click)="turn(-1)"
+      >
+        <svg lucideChevronLeft aria-hidden="true" class="rtl:-scale-x-100"></svg>
+      </button>
+      <button appButton type="button" variant="outline" (click)="list.change({ week: null })">
+        {{ t('week.this') }}
+      </button>
+      <button
+        appButton
+        type="button"
+        variant="outline"
+        size="icon"
+        [attr.aria-label]="t('week.after')"
+        (click)="turn(1)"
+      >
+        <svg lucideChevronRight aria-hidden="true" class="rtl:-scale-x-100"></svg>
+      </button>
+    </div>
+    @if (unpublished(); as count) {
+      <button appButton type="button" [isBusy]="change.isBusy()" (click)="handlePublish()">
+        <svg lucideSend aria-hidden="true" class="rtl:-scale-x-100"></svg>
+        {{ t('week.publish', { count }) }}
+      </button>
+    }
+  </div>
+
+  @if (found.error() && !shown()) {
+    <app-load-failed (again)="found.reload()" />
+  } @else if (!shown()) {
+    <app-skeleton class="h-120 rounded-lg" />
+  } @else if (!shown()?.people?.length) {
+    <app-empty class="rounded-lg bg-surface" [title]="t('week.noPeople')" [text]="t('week.noPeopleText')">
+      <a appButton routerLink="/app/people">{{ t('people.add') }}</a>
+    </app-empty>
+  } @else {
+    @if (!found.isLoading() && !shown()?.shifts?.length) {
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-surface p-4">
+        <p class="text-fg">{{ t('week.empty') }}</p>
+        <button appButton type="button" variant="outline" [isBusy]="change.isBusy()" (click)="handleCopy()">
+          <svg lucideCopy aria-hidden="true"></svg>
+          {{ t('week.copy') }}
+        </button>
+      </div>
+    }
+    <div
+      class="-mx-4 overflow-x-auto px-4 transition-opacity md:mx-0 md:px-0"
+      [class.opacity-50]="shown()?.monday !== monday()"
+      tabindex="0"
+      role="region"
+      [attr.aria-label]="t('nav.week')"
+    >
+      <table cdkDropListGroup class="w-full min-w-240 table-fixed border-separate border-spacing-1">
+        <thead>
+          <tr>
+            <th scope="col" class="sticky start-0 z-10 w-36 bg-canvas">
+              <span class="sr-only">{{ t('shift.who') }}</span>
+            </th>
+            @for (day of days(); track day; let index = $index) {
+              <th
+                scope="col"
+                class="rounded-md px-2 py-2 text-start font-medium text-fg"
+                [class]="day === today ? 'bg-fg text-fg-inverse!' : ''"
+              >
+                <span class="block font-semibold">{{ formats.date(day, 'weekday') }} {{ day.slice(8) }}</span>
+                <span class="block text-xs">{{ t('week.working', { count: working()[index] }) }}</span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.person?.id ?? 'open') {
+            <tr>
+              <th scope="row" class="sticky start-0 z-10 bg-canvas py-2 pe-2 text-start align-top font-normal">
+                @if (row.person; as person) {
+                  <bdi class="block truncate font-semibold text-fg">{{ person.name }}</bdi>
+                  <span
+                    class="block text-xs"
+                    [class]="row.hours > person.hours ? 'font-semibold text-danger' : 'text-fg-muted'"
+                  >
+                    {{ t('week.hours', { hours: formats.number(row.hours), of: person.hours }) }}
+                  </span>
+                } @else {
+                  <span class="font-semibold text-accent">{{ t('week.open') }}</span>
+                }
+              </th>
+              @for (cell of row.cells; track cell.day) {
+                <td
+                  cdkDropList
+                  cdkDropListSortingDisabled
+                  class="group h-16 rounded-md align-top transition-colors [&.cdk-drop-list-dragging]:bg-hover"
+                  [class]="
+                    cell.isAway
+                      ? 'away'
+                      : row.person
+                        ? 'bg-surface-sunken/60'
+                        : 'border-2 border-dashed border-border-strong'
+                  "
+                  [cdkDropListData]="cell"
+                  (cdkDropListDropped)="handleDrop($event)"
+                >
+                  <div class="flex h-full min-h-16 flex-col gap-1 p-1">
+                    @for (shift of cell.shifts; track shift.id) {
+                      <button
+                        cdkDrag
+                        type="button"
+                        class="cursor-grab touch-manipulation rounded-md text-start text-xs focus-ring active:cursor-grabbing"
+                        [cdkDragData]="shift"
+                        [attr.aria-label]="
+                          t('shift.label', { from: clock(shift.starts), to: clock(shift.ends), role: shift.role }) +
+                          (shift.isPublished ? '' : ', ' + t('week.draft'))
+                        "
+                        (click)="handleShift(cell, shift)"
+                      >
+                        <span
+                          class="block rounded-md px-2 py-1.5 text-surface"
+                          [class]="colourOf()(shift.role) + (shift.isPublished ? '' : ' draft')"
+                        >
+                          <span class="block font-semibold whitespace-nowrap tabular-nums" dir="ltr"
+                            >{{ clock(shift.starts) }}–{{ clock(shift.ends) }}</span
+                          >
+                          <bdi class="block truncate">{{ shift.role }}</bdi>
+                        </span>
+                      </button>
+                    }
+                    @if (cell.isAway) {
+                      <span class="px-1 py-1.5 text-xs font-medium text-fg">{{ t('week.away') }}</span>
+                    } @else {
+                      <button
+                        type="button"
+                        class="flex min-h-6 grow cursor-pointer items-center justify-center rounded-md text-fg-muted focus-ring hover:bg-hover hover:text-fg [&_svg]:opacity-0 [&_svg]:group-hover:opacity-100 [&_svg]:focus-visible:opacity-100"
+                        [attr.aria-label]="
+                          t('week.add', {
+                            name: row.person?.name ?? t('week.open'),
+                            day: formats.date(cell.day, 'day'),
+                          })
+                        "
+                        (click)="handleShift(cell)"
+                      >
+                        <svg lucidePlus aria-hidden="true" class="size-4"></svg>
+                      </button>
+                    }
+                  </div>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (unpublished()) {
+      <p class="flex items-center gap-2 text-sm text-fg-muted">
+        <span aria-hidden="true" class="inline-block h-4 w-8 rounded-sm bg-fg-muted draft"></span>
+        {{ t('week.draftText') }}
+      </p>
+    }
+  }
+</div>

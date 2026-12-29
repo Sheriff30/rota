@@ -1,0 +1,110 @@
+<ng-container *transloco="let t">
+  <header class="flex items-center justify-between p-4">
+    <app-logo />
+    <app-preferences />
+  </header>
+  <main class="flex grow flex-col gap-8 px-4 pb-12">
+    @if (page(); as page) {
+      <section class="rounded-lg bg-fg p-6 text-fg-inverse">
+        <h1 class="text-lg">{{ t('me.hello', { name: page.name }) }}</h1>
+        @if (next(); as shift) {
+          <p class="mt-4 font-display text-4xl font-bold">
+            {{
+              shift.day === today
+                ? t('me.today')
+                : formats.date(shift.day, 'weekday') + ' ' + formats.date(shift.day, 'day')
+            }}
+          </p>
+          <p class="mt-1 text-start font-display text-3xl font-bold tabular-nums">
+            <bdi dir="ltr">{{ clock(shift.starts) }}–{{ clock(shift.ends) }}</bdi>
+          </p>
+        } @else {
+          <p class="mt-4 font-display text-3xl font-bold">{{ t('me.nothing') }}</p>
+        }
+        <p class="mt-4 border-t border-current/30 pt-3">
+          {{ t('me.week', { hours: formats.number(thisWeek()), of: page.hours }) }}
+        </p>
+      </section>
+
+      @if (after().length) {
+        <section>
+          <h2 class="font-display text-xl font-bold text-fg">{{ t('me.after') }}</h2>
+          <ul class="mt-2 divide-y divide-border rounded-lg bg-surface px-5">
+            @for (shift of after(); track shift.id) {
+              <li class="flex justify-between gap-4 py-3 text-fg">
+                <span class="font-medium"
+                  >{{ formats.date(shift.day, 'weekday') }} {{ formats.date(shift.day, 'day') }}</span
+                >
+                <span dir="ltr" class="tabular-nums">{{ clock(shift.starts) }}–{{ clock(shift.ends) }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (page.open.length) {
+        <section>
+          <h2 class="font-display text-xl font-bold text-fg">{{ t('me.open') }}</h2>
+          <ul class="mt-2 flex flex-col gap-2">
+            @for (shift of page.open; track shift.id) {
+              <li
+                class="flex items-center justify-between gap-4 rounded-lg border-2 border-dashed border-border-strong px-4 py-3 text-fg"
+              >
+                <span>
+                  <span class="block font-medium"
+                    >{{ formats.date(shift.day, 'weekday') }} {{ formats.date(shift.day, 'day') }}</span
+                  >
+                  <bdi dir="ltr" class="tabular-nums">{{ clock(shift.starts) }}–{{ clock(shift.ends) }}</bdi>
+                </span>
+                <button appButton type="button" [isBusy]="change.isBusy()" (click)="handleTake(shift)">
+                  {{ t('me.take') }}
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="flex flex-col gap-4">
+        <h2 class="font-display text-xl font-bold text-fg">{{ t('nav.leave') }}</h2>
+        <form [formRoot]="form" class="flex flex-col gap-4 rounded-lg bg-surface p-5">
+          <app-form-error [kind]="problem()" class="empty:hidden" />
+          <div class="grid grid-cols-2 gap-3">
+            <app-field [label]="t('me.first')" [control]="form.firstDay"
+              ><input appInput type="date" [formField]="form.firstDay"
+            /></app-field>
+            <app-field [label]="t('me.last')" [control]="form.lastDay"
+              ><input appInput type="date" [formField]="form.lastDay"
+            /></app-field>
+          </div>
+          <app-field [label]="t('me.reason')" [control]="form.reason"
+            ><input appInput type="text" dir="auto" autocomplete="off" [formField]="form.reason"
+          /></app-field>
+          <button appButton type="submit" variant="outline" class="self-start" [isBusy]="form().submitting()">
+            {{ t('me.ask') }}
+          </button>
+        </form>
+        @if (page.leave.length) {
+          <ul class="flex flex-col">
+            @for (each of page.leave; track each.id) {
+              <li class="flex justify-between gap-4 border-b border-border py-2.5 text-fg last:border-0">
+                <span
+                  >{{ formats.date(each.firstDay, 'day')
+                  }}{{ each.lastDay === each.firstDay ? '' : ' – ' + formats.date(each.lastDay, 'day') }}</span
+                >
+                <span [class]="each.status === 'granted' ? 'font-semibold text-success' : 'text-fg-muted'">{{
+                  t('leave.' + each.status)
+                }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    } @else if (found.error()) {
+      <app-load-failed (again)="found.reload()" />
+    } @else if (page() === null) {
+      <app-empty class="m-auto" [title]="t('me.gone')" [text]="t('me.goneText')" />
+    } @else {
+      <app-spinner class="m-auto size-8 text-accent" />
+    }
+  </main>
+</ng-container>

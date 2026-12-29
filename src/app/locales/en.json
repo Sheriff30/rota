@@ -1,0 +1,203 @@
+{
+  "app": {
+    "name": "Rota",
+    "skip": "Skip to content",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu",
+    "settings": "Settings",
+    "week": "Week",
+    "leave": "Time off",
+    "people": "People"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "leaveDemo": "Leave the demo"
+  },
+  "landing": {
+    "title": "Someone has to be there at four in the morning",
+    "text": "Rota plans who works when, so that the oven is on before the street wakes up and nobody finds out on the day.",
+    "dir": "ltr",
+    "open": "Plan a week",
+    "on": "On now: {names}",
+    "nobody": "Everyone is asleep.",
+    "slide": "Time of day",
+    "parts": {
+      "week": {
+        "title": "The week on one page",
+        "text": "Drag a shift to another day or another person. It won’t let anyone be in two places, or work on a day off."
+      },
+      "open": {
+        "title": "Holes fill themselves",
+        "text": "A shift nobody has yet shows on the pages of everyone who could do it. The first to take it has it."
+      },
+      "leave": {
+        "title": "Time off, asked and answered",
+        "text": "People ask from their phone. Grant it, and their shifts in those days are open again."
+      }
+    }
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again.",
+    "min": "{min} or more.",
+    "max": "{max} at most.",
+    "tooLong": "That’s more than sixteen hours.",
+    "busy": "They already work then.",
+    "away": "They have that day off.",
+    "backwards": "That’s before the first day."
+  },
+  "settings": {
+    "text": "How the app looks and reads.",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "demo": {
+    "title": "Demo",
+    "open": "Try the demo, no account needed",
+    "banner": "This is a demo only you can see.",
+    "loading": "Setting up your demo…",
+    "failed": "The demo couldn’t start",
+    "failedText": "Check your connection and try again."
+  },
+  "week": {
+    "before": "The week before",
+    "after": "The week after",
+    "this": "This week",
+    "publish": "Publish | Publish {count} shift | Publish {count} shifts",
+    "published": "Published. Everyone sees it on their page.",
+    "copy": "Copy last week",
+    "copied": "Last week was empty too. | {count} shift copied. | {count} shifts copied.",
+    "empty": "Nothing planned for this week.",
+    "open": "Nobody yet",
+    "hours": "{hours} of {of} h",
+    "working": "nobody | {count} person | {count} people",
+    "away": "Day off",
+    "draft": "not published",
+    "draftText": "Striped shifts are yours alone until you publish them.",
+    "add": "New shift, {name}, {day}",
+    "noPeople": "Nobody on the team yet",
+    "noPeopleText": "Add the people first, then give them their shifts."
+  },
+  "shift": {
+    "add": "New shift",
+    "change": "Change the shift",
+    "who": "Who",
+    "day": "Day",
+    "from": "From",
+    "to": "To",
+    "label": "{from} to {to}, {role}"
+  },
+  "leave": {
+    "text": "When you grant it, the shifts in it are open for someone else.",
+    "emptyTitle": "Nobody has asked for time off",
+    "emptyText": "People ask from their own page.",
+    "grant": "Grant",
+    "refuse": "Refuse",
+    "asked": "Waiting for an answer",
+    "granted": "Granted",
+    "refused": "Refused",
+    "grantedDone": "{name} has the time off.",
+    "refusedDone": "{name} will see that it doesn’t work this time."
+  },
+  "people": {
+    "text": "Send each one the link to their own page: their shifts, the open ones, and time off.",
+    "add": "New person",
+    "change": "Change details",
+    "name": "Name",
+    "role": "Role",
+    "hours": "Hours a week",
+    "weekly": "{count} hours a week | {count} hour a week | {count} hours a week",
+    "link": "Copy their link",
+    "copied": "Copied. Send it to them.",
+    "notCopied": "Your browser didn’t allow copying.",
+    "changeOf": "Change {name}",
+    "removeOf": "Remove {name}",
+    "removeAsk": "Remove {name}?",
+    "removeText": "Their shifts are open again. This can’t be undone."
+  },
+  "me": {
+    "title": "My shifts",
+    "hello": "Hello {name}. You work next:",
+    "today": "Today",
+    "nothing": "Nothing planned yet",
+    "week": "{hours} of {of} hours this week",
+    "after": "After that",
+    "open": "Up for grabs",
+    "take": "I’ll take it",
+    "yours": "It’s yours.",
+    "tooLate": "Someone else was quicker.",
+    "busy": "You already work then.",
+    "away": "You have that day off.",
+    "first": "First day",
+    "last": "Last day",
+    "reason": "Reason, if you like",
+    "ask": "Ask for time off",
+    "asked": "Asked. You’ll see the answer here.",
+    "gone": "This link leads nowhere",
+    "goneText": "Ask for a new one at work."
+  }
+}
