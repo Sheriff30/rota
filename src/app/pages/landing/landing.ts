@@ -65,7 +65,7 @@ export class Landing {
     const isNight = this.sky() === 'night';
     const from = isNight ? (this.time() < 330 ? 1200 - DAY : 1200) : 330;
     const share = (this.time() - from) / (isNight ? 570 : 870);
-    return { x: 6 + share * 88, y: 82 - Math.sin(share * Math.PI) * 66, isNight };
+    return { x: share, y: Math.sin(share * Math.PI), isNight };
   });
   private readonly timer?: ReturnType<typeof setInterval>;
 

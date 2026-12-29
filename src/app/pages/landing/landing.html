@@ -1,13 +1,13 @@
 <ng-container *transloco="let t">
   <main class="grow">
     <section class="relative overflow-hidden sky" [class]="'is-' + sky()">
-      <div aria-hidden="true" class="absolute inset-0" dir="ltr">
+      <div aria-hidden="true" class="absolute inset-0">
         <span class="absolute inset-0 stars"></span>
         <span
-          class="absolute size-24 -translate-1/2 rounded-full sun sm:size-32"
+          class="absolute sun size-16 -translate-1/2 rounded-full sm:size-28"
           [class.is-moon]="body().isNight"
-          [style.left.%]="body().x"
-          [style.top.%]="body().y"
+          [style.--x]="body().x"
+          [style.--y]="body().y"
         ></span>
       </div>
       <header
@@ -19,7 +19,7 @@
           <a appButton variant="ghost" routerLink="/auth/login" class="max-sm:hidden">{{ t('auth.login.title') }}</a>
         </div>
       </header>
-      <div class="relative mx-auto w-full max-w-7xl px-5 pt-10 pb-14 text-(--sky-ink) sm:pt-20">
+      <div class="relative mx-auto w-full max-w-7xl px-5 pt-20 pb-14 text-(--sky-ink)">
         <h1 class="max-w-4xl font-display text-5xl leading-none font-bold text-balance sm:text-7xl rtl:leading-tight">
           {{ t('landing.title') }}
         </h1>

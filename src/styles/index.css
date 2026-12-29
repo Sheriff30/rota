@@ -104,6 +104,19 @@ td .cdk-drag-placeholder {
 }
 
 @utility sun {
+  /* Beside the words, never behind them: under the header on a phone. */
+  top: 5.5rem;
+  left: calc(10% + var(--x) * 80%);
+
+  @media (width >= 40rem) {
+    top: calc(48% - var(--y) * 32%);
+    left: calc(62% + var(--x) * 32%);
+
+    [dir='rtl'] & {
+      left: calc(6% + var(--x) * 32%);
+    }
+  }
+
   background: oklch(0.93 0.12 95);
   box-shadow: 0 0 80px 20px oklch(0.95 0.1 90 / 60%);
 
