@@ -4,6 +4,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 
 import { toClock } from '@/core/week';
 import { Logo } from '@/shared/logo';
+import { MadeBy } from '@/shared/made-by';
 import { Preferences } from '@/shared/preferences';
 import { AppButton } from '@/ui';
 
@@ -32,7 +33,7 @@ const EVERY_MS = 90;
 
 @Component({
   selector: 'app-landing',
-  imports: [AppButton, Logo, Preferences, RouterLink, TranslocoDirective],
+  imports: [AppButton, Logo, MadeBy, Preferences, RouterLink, TranslocoDirective],
   templateUrl: './landing.html',
   host: { class: 'flex min-h-dvh flex-col overflow-x-clip' },
 })
