@@ -2,7 +2,7 @@
 
 Shifts for a small team: the week on one page, time off, and a page for each person.
 
-**Live:** https://LIVE
+**Live:** https://rota-eight-tau.vercel.app
 
 ## What it does
 
